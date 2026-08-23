@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ingresar — Salud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="login-wrap">
+  <div class="login-card">
+    <h1>Competencia de salud</h1>
+    <p class="sub">Ingresa con tu usuario y contraseña.</p>
+    <label class="field-label">usuario</label>
+    <input type="text" id="usuario" class="text-input" autocomplete="username">
+    <label class="field-label">contraseña</label>
+    <input type="password" id="password" class="text-input" autocomplete="current-password">
+    <button class="btn-primary" id="loginBtn">ingresar</button>
+    <div class="feedback" id="loginFeedback"></div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="shared.js"></script>
+<script>
+document.getElementById('loginBtn').addEventListener('click', async () => {
+  const usuario = document.getElementById('usuario').value.trim();
+  const password = document.getElementById('password').value;
+  const feedback = document.getElementById('loginFeedback');
+  if (!usuario || !password) { feedback.textContent = 'completa usuario y contraseña'; feedback.className = 'feedback err'; return; }
+  feedback.textContent = 'verificando…'; feedback.className = 'feedback';
+  try {
+    const res = await fetch(CONFIG.API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'login', usuario, password })
+    });
+    const data = await res.json();
+    if (!data.ok) { feedback.textContent = '✗ ' + (data.error || 'no se pudo ingresar'); feedback.className = 'feedback err'; return; }
+    setSession({ usuario: data.usuario, nombre: data.nombre, rol: data.rol, password });
+    window.location.href = data.rol === 'admin' ? 'index.html' : 'index.html';
+  } catch (err) {
+    feedback.textContent = '✗ error de conexión — revisa CONFIG.API_URL'; feedback.className = 'feedback err';
+  }
+});
+document.getElementById('password').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('loginBtn').click(); });
+</script>
+</body>
+</html>

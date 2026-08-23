@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi salud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <div>
+      <h1 id="greeting">Mi salud</h1>
+      <div class="sub" id="dateLine"></div>
+    </div>
+    <div class="header-actions">
+      <a class="nav-link hidden" id="adminLink" href="admin.html">panel de comparación →</a>
+      <button class="logout-btn" id="logoutBtn">salir</button>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="gauge-card">
+      <div class="gauge-wrap">
+        <svg viewBox="0 0 148 148" width="148" height="148">
+          <circle cx="74" cy="74" r="64" fill="none" stroke="#282b36" stroke-width="12"/>
+          <circle id="gaugeArc" cx="74" cy="74" r="64" fill="none" stroke="#8b8ffc" stroke-width="12" stroke-linecap="round" transform="rotate(-90 74 74)"/>
+        </svg>
+        <div class="gauge-num"><div class="n" id="scoreValue">—</div><div class="l">índice /100</div></div>
+      </div>
+      <div class="gauge-info">
+        <h2>Índice de salud (7 días)</h2>
+        <span class="badge" id="scoreBadge">—</span>
+        <p>30% sueño · 30% recuperación (inverso de fatiga) · 20% sensación en el entreno · 20% consistencia de movimiento.</p>
+      </div>
+    </div>
+    <div class="side-stats">
+      <div class="stat-card"><div class="icon">🔥</div><div class="n" id="streakValue">0</div><div class="l">días seguidos entrenando</div></div>
+      <div class="stat-card"><div class="icon">📅</div><div class="n" id="monthValue">—</div><div class="l" id="monthLabel">indicador del mes</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="tag">HÁBITOS</span>lectura y estiramientos</div>
+    <div class="habits-grid">
+      <div class="habit-block">
+        <div class="habit-head"><span class="habit-title">📖 lectura diaria (15 min) — esta semana</span><span class="habit-count" id="readingCount">0/7</span></div>
+        <div class="dow-cells" id="readingCells"></div>
+      </div>
+      <div class="habit-block">
+        <div class="habit-head"><span class="habit-title">🧘 estiramientos — meta 3x/semana</span><span class="habit-count" id="stretchCount">0/3</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="stretchFill" style="width:0%"></div></div>
+        <div class="habit-note" id="stretchNote">no importa qué día — solo que sumes 3 esta semana.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="tag">7D vs 7D</span>esta semana vs. la anterior</div>
+    <div class="compare-grid" id="compareGrid"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="tag">4 SEM</span>tu tendencia contra ti misma</div>
+    <canvas id="weekTrendChart" height="140"></canvas>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="tag" id="heatmapMonthTag">MES</span>calendario de salud</div>
+    <div class="heatmap-grid" id="heatmapDow"></div>
+    <div class="heatmap-grid" id="heatmapGrid" style="margin-top:6px;"></div>
+    <div class="heat-legend">
+      <span>bajo</span><span class="sw" style="background:#ff6b6b"></span>
+      <span class="sw" style="background:#ffc857"></span><span class="sw" style="background:#5ed9a6"></span>
+      <span>alto</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="tag">COACH</span>recomendaciones basadas en tus datos</div>
+    <div id="insightsList"></div>
+    <div class="note">Estos son patrones detectados en tu propio historial, no un diagnóstico ni consejo médico.</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="tag">30D</span>sueño, sensación y fatiga</div>
+    <canvas id="trendChart" height="200"></canvas>
+  </div>
+
+  <div class="section">
+    <div class="date-picker-row">
+      <label for="entryDate">registrando para la fecha:</label>
+      <input type="date" id="entryDate">
+      <button class="today-btn" id="setTodayBtn" type="button">usar hoy</button>
+    </div>
+  </div>
+
+  <div class="forms-grid">
+    <div class="section" id="checkinCard">
+      <div class="section-title"><span class="tag">AM</span>check-in</div>
+      <label class="field-label">calidad de sueño</label>
+      <div class="scale" data-target="sleepValue" data-max="10"></div>
+      <input type="hidden" id="sleepValue" value="0">
+      <button class="btn-primary" id="submitCheckin">registrar check-in</button>
+      <div class="feedback" id="checkinFeedback"></div>
+    </div>
+
+    <div class="section" id="checkoutCard">
+      <div class="section-title"><span class="tag">PM</span>check-out</div>
+      <label class="field-label">¿entrenaste hoy?</label>
+      <div class="toggle-group" id="trainedToggle">
+        <button class="toggle-btn" data-value="si">sí</button>
+        <button class="toggle-btn" data-value="no">no</button>
+      </div>
+      <div id="trainingDetails" class="training-details hidden">
+        <label class="field-label">tipo de entrenamiento</label>
+        <div class="chip-group" id="typeChips">
+          <button class="chip" data-value="bici">bici</button>
+          <button class="chip" data-value="run">run</button>
+          <button class="chip" data-value="gym">gym</button>
+          <button class="chip" data-value="caminar">caminar</button>
+          <button class="chip" data-value="otro">otro</button>
+        </div>
+        <label class="field-label">minutos</label>
+        <input type="number" id="minutesInput" class="text-input" placeholder="0" min="0">
+        <label class="field-label">sensación durante el entreno</label>
+        <div class="scale" data-target="feelingValue" data-max="10"></div>
+        <input type="hidden" id="feelingValue" value="0">
+      </div>
+      <label class="field-label">fatiga</label>
+      <div class="scale" data-target="fatigueValue" data-max="10"></div>
+      <input type="hidden" id="fatigueValue" value="0">
+      <label class="field-label">¿cumpliste 15 min de lectura?</label>
+      <div class="toggle-group" id="readingToggle">
+        <button class="toggle-btn" data-value="si">sí</button>
+        <button class="toggle-btn" data-value="no">no</button>
+      </div>
+      <label class="field-label">¿hiciste estiramientos hoy?</label>
+      <div class="toggle-group" id="stretchToggle">
+        <button class="toggle-btn" data-value="si">sí</button>
+        <button class="toggle-btn" data-value="no">no</button>
+      </div>
+      <button class="btn-primary" id="submitCheckout">registrar check-out</button>
+      <div class="feedback" id="checkoutFeedback"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="tag">LOG</span>histórico</div>
+    <div class="log-table" id="logTable"></div>
+  </div>
+
+</div>
+
+<script src="config.js"></script>
+<script src="shared.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

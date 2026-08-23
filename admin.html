@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel de comparación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <div>
+      <h1>Panel de comparación</h1>
+      <div class="sub">competencia de salud — vista de administradora</div>
+    </div>
+    <div class="header-actions">
+      <a class="nav-link" href="index.html">← mi dashboard</a>
+      <button class="logout-btn" id="logoutBtn">salir</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="tag">RANKING</span>índice de salud — últimos 7 días</div>
+    <div id="leaderboard"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="tag">4 SEM</span>índice semanal por persona</div>
+    <canvas id="compareChart" height="220"></canvas>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="tag">HÁBITOS</span>lectura y estiramientos — esta semana</div>
+    <div id="habitsCompare"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="tag">USUARIOS</span>crear nueva cuenta</div>
+    <label class="field-label">usuario (login)</label>
+    <input type="text" id="newUsuario" class="text-input" placeholder="ej. maria">
+    <label class="field-label">nombre a mostrar</label>
+    <input type="text" id="newNombre" class="text-input" placeholder="ej. María">
+    <label class="field-label">contraseña temporal</label>
+    <input type="password" id="newPassword" class="text-input">
+    <button class="btn-primary" id="createUserBtn">crear usuario</button>
+    <div class="feedback" id="createUserFeedback"></div>
+  </div>
+
+</div>
+
+<script src="config.js"></script>
+<script src="shared.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
