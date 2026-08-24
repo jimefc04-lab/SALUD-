@@ -133,3 +133,4 @@ canvas { max-width: 100%; }
 .leaderboard-row.top3 .rank { color: #cd8a5c; }
 .leaderboard-row .name { font-weight: 600; }
 .leaderboard-row .val { font-family: var(--display); font-size: 15px; text-align: right; }
+.hidden { display: none; }
